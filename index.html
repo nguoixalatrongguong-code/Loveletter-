@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(135deg,#ff9a9e,#fecfef);
+    font-family:'Segoe UI', sans-serif;
+    text-align:center;
+    overflow:hidden;
+}
+
+/* PHONG BÌ */
+.envelope{
+    width:250px;
+    height:160px;
+    background:#fff;
+    margin:200px auto;
+    position:relative;
+    cursor:pointer;
+    border-radius:10px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+    transition:0.5s;
+}
+
+.envelope:hover{
+    transform:scale(1.05);
+}
+
+/* NẮP */
+.envelope:before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:125px solid transparent;
+    border-right:125px solid transparent;
+    border-bottom:80px solid #ffb6c1;
+}
+
+/* THƯ */
+#letter{
+    position:absolute;
+    top:230px;
+    left:50%;
+    transform:translateX(-50%) translateY(80px);
+    width:85%;
+    max-width:500px;
+    background:white;
+    color:#333;
+    padding:25px;
+    border-radius:15px;
+    display:none;
+    line-height:1.6;
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+    transition:0.8s ease;
+}
+
+/* NÚT */
+.btn{
+    padding:10px 20px;
+    margin:15px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.yes{
+    background:#ff6b81;
+    color:white;
+}
+
+.no{
+    background:#ccc;
+}
+
+/* NÚT NHẠC */
+.music-btn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#ff6b81;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:50px;
+    cursor:pointer;
+}
+
+/* TIM */
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10px);}
+    100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openLetter()"></div>
+<div id="letter"></div>
+
+<button class="music-btn" onclick="toggleMusic()">🎵</button>
+
+<audio id="music" loop>
+  <source src="creature.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const text = `
+Gửi người nào đó hay lo cho em,
+
+Cảm ơn vì đã luôn quan tâm em theo cách của anh.
+Dù đôi lúc anh hơi gia trưởng một chút,
+em mong đó luôn là sự lo lắng thật lòng.
+
+Cảm ơn vì đã cho em những lời khuyên khi em rối bời.
+Em có thể bướng bỉnh, có thể không nghe lời ngay,
+nhưng em luôn trân trọng từng điều anh nói.
+
+Chúc anh ngày Valentine vui vẻ,
+thoải mái hơn với cảm xúc của mình,
+cười nhiều hơn và nghĩ cho bản thân nhiều hơn nữa.
+
+Còn là trai trẻ chưa có già đâu…
+anh già ạ :))
+`;
+
+let i = 0;
+
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("letter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter,35);
+    }else{
+        document.getElementById("letter").innerHTML += `
+        <br><br>
+        <button class="btn yes" onclick="yesLove()">Đồng ý 💖</button>
+        <button class="btn no" id="noBtn" onmouseover="moveNo()">Không 😏</button>
+        `;
+    }
+}
+
+function openLetter(){
+    document.querySelector(".envelope").style.display="none";
+    
+    let letter = document.getElementById("letter");
+    letter.style.display="block";
+    
+    setTimeout(()=>{
+        letter.style.transform="translateX(-50%) translateY(0)";
+    },100);
+
+    document.getElementById("music").play();
+
+    typeWriter();
+}
+
+function yesLove(){
+    alert("Biết ngay mà 😘");
+}
+
+function moveNo(){
+    let btn = document.getElementById("noBtn");
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*80+"%";
+    btn.style.top=Math.random()*80+"%";
+}
+
+function toggleMusic(){
+    let music=document.getElementById("music");
+    if(music.paused){
+        music.play();
+    }else{
+        music.pause();
+    }
+}
+
+/* TIM BAY */
+setInterval(function(){
+    var heart=document.createElement("div");
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.innerHTML="❤️";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},6000);
+},500);
+
+</script>
+
+</body>
+  </html>
